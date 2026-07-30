@@ -1,0 +1,13 @@
+/* style.css */
+.logo-img {
+  height: 80px;       /* adjust size */
+  width: auto;
+  display: block;
+}
+
+header {
+  display: flex;
+  align-items: center;
+  padding: 10px 20px;
+  background: #fff;
+}

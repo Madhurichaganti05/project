@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Six Bootstrap Cards</title>
+
+  <!-- Bootstrap CSS CDN -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet" />
+
+  <style>
+    body {
+      padding: 40px;
+      background-color: #f8f9fa;
+    }
+
+    .card-img-top {
+      height: 200px;
+      object-fit: cover;
+    }
+
+    .card {
+      font-size: 1rem;
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+      min-height: 100%;
+    }
+
+    .card:hover {
+      transform: scale(1.05) translateY(-8px);
+      box-shadow: 0 12px 25px rgba(0, 0, 0, 0.2);
+    }
+
+    .card-body {
+      padding: 1rem;
+    }
+
+    .card-title {
+      font-size: 1.25rem;
+      margin-bottom: 0.75rem;
+    }
+
+    .card-text {
+      font-size: 1rem;
+      margin-bottom: 1rem;
+    }
+
+    .btn {
+      padding: 0.5rem 1rem;
+      font-size: 1rem;
+    }
+  </style>
+</head>
+<body>
+
+<div class="container">
+  <div class="row row-cols-1 row-cols-md-3 g-4">
+    
+    <div class="col">
+      <div class="card h-100">
+        <img src="https://t3.ftcdn.net/jpg/03/84/84/84/360_F_384848474_8cHZGZMZHkXYVyr5jAnJXmeINDEeiC4h.jpg" class="card-img-top" alt="Pop Music">
+        <div class="card-body">
+          <h5 class="card-title">Pop Music</h5>
+          <p class="card-text">Pop Music is a popular genre known for its catchy melodies, simple lyrics, and wide appeal. It often blends elements from various styles like rock, dance, and electronic music.</p>
+          <a href="#" class="btn btn-primary" onclick="cardClicked('Pop Music')">Next</a>
+        </div>
+      </div>
+    </div>
+
+    <div class="col">
+      <div class="card h-100">
+        <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSXJlPAftH6IIq8e4pjkydclEAmr2Wpy8gI4g&s" class="card-img-top" alt="Classical Music">
+        <div class="card-body">
+          <h5 class="card-title">Classical Music</h5>
+          <p class="card-text">Classical Music is a traditional genre rooted in structured compositions and rich harmonies, often performed by orchestras. It emphasizes technical precision, emotional depth, and timeless artistry.</p>
+          <a href="#" class="btn btn-primary" onclick="cardClicked('Classical Music')">Next</a>
+        </div>
+      </div>
+    </div>
+
+    <div class="col">
+      <div class="card h-100">
+        <img src="https://artium-v2-blogs.s3.ap-south-1.amazonaws.com/wp-content/uploads/2025/06/INDIA-THE-LAND-OF-MELODY-RHYTHM-AND-IMPROVISATION-scaled.webp" class="card-img-top" alt="Rythm and Blues">
+        <div class="card-body">
+          <h5 class="card-title">Rythm and Blues</h5>
+          <p class="card-text">Rythm and Blues (R&B) is a genre that blends soulful vocals with strong backbeats and smooth melodies. Originating in African American communities, it explores themes of love, struggle, and emotion.</p>
+          <a href="#" class="btn btn-primary" onclick="cardClicked('Rythm and Blues')">Next</a>
+        </div>
+      </div>
+    </div>
+
+    <div class="col">
+      <div class="card h-100">
+        <img src="https://organology.net/storage/2024/12/Veena-1-scaled.webp" class="card-img-top" alt="Veena">
+        <div class="card-body">
+          <h5 class="card-title">Veena</h5>
+          <p class="card-text">The Veena is a traditional Indian string instrument known for its deep, resonant sound and intricate melodies. It is often used in classical music to accompany vocal performances and solo compositions.</p>
+          <a href="#" class="btn btn-primary" onclick="cardClicked('Veena')">Next</a>
+        </div>
+      </div>
+    </div>
+
+    <div class="col">
+      <div class="card h-100">
+        <img src="https://www.gandharvapune.org/wp-content/uploads/2024/11/GMV_Courses_flute.jpg" class="card-img-top" alt="Flute">
+        <div class="card-body">
+          <h5 class="card-title">Flute</h5>
+          <p class="card-text">The Flute is a woodwind instrument known for its soft, melodious sound and versatility across many music styles. It is commonly used in classical, folk, and contemporary music worldwide.</p>
+          <a href="#" class="btn btn-primary" onclick="cardClicked('Flute')">Next</a>
+        </div>
+      </div>
+    </div>
+
+    <div class="col">
+      <div class="card h-100">
+        <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRK-_oCyMNRntzUch7Pi9Qbt8UNi5pyQPnPmw&s" class="card-img-top" alt="HTML & CSS">
+        <div class="card-body">
+          <h5 class="card-title">Piano</h5>
+          <p class="card-text">The piano is a versatile keyboard instrument known for its rich tones and wide range of notes. It’s used across many music genres, from classical to jazz and pop.</p>
+          <a href="#" class="btn btn-primary" onclick="cardClicked('Piano')">Next</a>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<!-- Bootstrap JS Bundle -->
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+
+<!-- JavaScript Function to Show Card Title -->
+<script>
+  function cardClicked(title) {
+    alert(title + ' is selected');
+  }
+</script>
+
+</body>
+</html>

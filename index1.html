@@ -1,0 +1,257 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Animated Login & Signup</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: "Poppins", sans-serif;
+    }
+
+    body {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+      background-image: url(https://img.freepik.com/free-photo/copy-space-blank-empty-office-desk-concept_53876-123755.jpg?semt=ais_incoming&w=740&q=80);
+      background-repeat: no-repeat;
+      background-size: cover;
+    }
+
+    .container {
+      position: relative;
+      width: 800px;
+      height: 500px;
+      background: #fff;
+      border-radius: 10px;
+      overflow: hidden;
+      box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+      display: flex;
+    }
+
+    .form-box {
+      position: absolute;
+      top: 0;
+      height: 100%;
+      width: 50%;
+      padding: 50px;
+      transition: 0.8s ease-in-out;
+    }
+
+    .form-box h2 {
+      margin-bottom: 20px;
+      color: #333;
+      text-align: center;
+    }
+
+    .input-group {
+      margin-bottom: 15px;
+    }
+
+    .input-group input {
+      width: 100%;
+      padding: 12px;
+      border: none;
+      border-radius: 10px;
+      background: #f0f0f0;
+    }
+
+    .btn {
+      width: 100%;
+      padding: 12px;
+      border: none;
+      border-radius: 10px;
+      background: #667eea;
+      color: #fff;
+      font-size: 16px;
+      cursor: pointer;
+      transition: 0.3s;
+    }
+
+    .btn:hover {
+      background: #4a5ed9;
+    }
+
+    .toggle-box {
+      position: absolute;
+      top: 0;
+      right: 0;
+      width: 50%;
+      height: 100%;
+      background: linear-gradient(135deg,powderblue,purple);
+      color: #fff;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      transition: 0.8s ease-in-out;
+      text-align: center;
+      padding: 20px;
+      z-index: 3;
+    }
+
+    .toggle-box h2 {
+      margin-bottom: 20px;
+    }
+
+    .toggle-box button {
+      background: #fff;
+      color: #764ba2;
+      border: none;
+      padding: 12px 20px;
+      border-radius: 20px;
+      font-size: 14px;
+      font-weight: bold;
+      cursor: pointer;
+      transition: 0.3s;
+    }
+
+    .toggle-box button:hover {
+      background: #f0f0f0;
+    }
+
+    /* Default positions */
+    .login-box {
+      left: 0;
+      z-index: 2;
+    }
+
+    .signup-box {
+      left: 100%;
+      z-index: 1;
+    }
+
+    /* When active, switch forms */
+    .container.active .login-box {
+      left: -100%;
+      z-index: 1;
+    }
+
+    .container.active .signup-box {
+      left: 0;
+      z-index: 2;
+    }
+
+    /* Message style */
+    .message {
+      margin-top: 15px;
+      font-size: 14px;
+      text-align: center;
+      color: #333;
+    }
+
+    .message a {
+      color: #007BFF;
+      text-decoration: none;
+      font-weight: bold;
+      cursor: pointer;
+    }
+
+    .message a:hover {
+      text-decoration: underline;
+    }
+  </style>
+</head>
+<body>
+     
+  
+  <div class="container" id="container">
+    <!-- Login Form -->
+    <div class="form-box login-box">
+      <h2>Login</h2>
+      <div class="input-group">
+        <input type="text" id="login-username" placeholder="Username" required>
+      </div>
+      <div class="input-group">
+        <input type="password" id="login-password" placeholder="Password" required>
+      </div>
+      <button class="btn" id="login-btn">Login</button>
+      <div class="message">
+        Don’t have an account? <a id="go-signup">Sign up</a>
+      </div>
+    </div>
+
+    <!-- Signup Form -->
+    <div class="form-box signup-box">
+      <h2>Sign Up</h2>
+      <div class="input-group">
+        <input type="text" id="signup-username" placeholder="Username" required>
+      </div>
+      <div class="input-group">
+        <input type="email" id="signup-email" placeholder="Email" required>
+      </div>
+      <div class="input-group">
+        <input type="password" id="signup-password" placeholder="Password" required>
+      </div>
+      <button class="btn" id="signup-btn">Sign Up</button>
+      <div class="message">
+        Already have an account? <a id="go-login">Login</a>
+      </div>
+    </div>
+
+    <!-- Toggle Section -->
+    <div class="toggle-box" id="toggle-box">
+      <h2>SkillHive</h2>
+      <p>Join the Hive, Expand your skills.</p>
+      <button id="toggle-btn">Switch</button>
+    </div>
+  </div>
+
+  <script>
+    const container = document.getElementById("container");
+    const toggleBtn = document.getElementById("toggle-btn");
+    const goSignup = document.getElementById("go-signup");
+    const goLogin = document.getElementById("go-login");
+    const loginBtn = document.getElementById("login-btn");
+    const signupBtn = document.getElementById("signup-btn");
+
+    // Fake "database"
+    let userData = {};
+
+    // Switch forms
+    toggleBtn.addEventListener("click", () => {
+      container.classList.toggle("active");
+    });
+
+    goSignup.addEventListener("click", () => {
+      container.classList.add("active");
+    });
+
+    goLogin.addEventListener("click", () => {
+      container.classList.remove("active");
+    });
+
+    // Signup logic
+    signupBtn.addEventListener("click", () => {
+      const username = document.getElementById("signup-username").value;
+      const email = document.getElementById("signup-email").value;
+      const password = document.getElementById("signup-password").value;
+
+      if (username && email && password) {
+        userData = { username, password }; // save data
+        alert("Signup successful! Please login.");
+        container.classList.remove("active"); // switch to login
+      } else {
+        alert("Please fill in all fields.");
+      }
+    });
+
+    // Login logic
+    loginBtn.addEventListener("click", () => {
+      const username = document.getElementById("login-username").value;
+      const password = document.getElementById("login-password").value;
+
+      if (username === userData.username && password === userData.password) {
+        alert("Login successful! Redirecting to Home...");
+        window.location.href = "index2.html"; // redirect
+      } else {
+        alert("Invalid username or password. Please try again.");
+      }
+    });
+  </script>
+</body>
+</html>

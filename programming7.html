@@ -1,0 +1,429 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Learn & Share Skills Platform</title>
+
+  <!-- Bootstrap CSS CDN -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet" />
+  <!-- Bootstrap Icons -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.0/font/bootstrap-icons.css">
+
+  <style>
+    body {
+      padding: 40px;
+      background-color: #f8f9fa;
+    }
+
+    .card-img-top {
+      height: 200px;
+      object-fit: cover;
+    }
+
+    .card {
+      font-size: 1rem;
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+      min-height: 100%;
+    }
+
+    .card:hover {
+      transform: scale(1.05) translateY(-8px);
+      box-shadow: 0 12px 25px rgba(0, 0, 0, 0.2);
+    }
+
+    .card-body {
+      padding: 1rem;
+    }
+
+    .card-title {
+      font-size: 1.25rem;
+      margin-bottom: 0.75rem;
+    }
+
+    .card-text {
+      font-size: 1rem;
+      margin-bottom: 1rem;
+    }
+
+    .btn {
+      padding: 0.5rem 1rem;
+      font-size: 1rem;
+    }
+    
+    .modal-content {
+      border-radius: 15px;
+    }
+    
+    .user-type-btn {
+      width: 100%;
+      padding: 15px;
+      margin: 10px 0;
+      border-radius: 10px;
+      font-size: 1.2rem;
+      transition: all 0.3s;
+    }
+    
+    .user-type-btn:hover {
+      transform: scale(1.05);
+    }
+    
+    .hidden {
+      display: none;
+    }
+    
+    .form-container {
+      padding: 20px;
+      background-color: #f8f9fa;
+      border-radius: 10px;
+      margin-top: 20px;
+    }
+    
+    .welcome-header {
+      text-align: center;
+      margin-bottom: 30px;
+      color: #0d6efd;
+    }
+    
+    /* Skill Swap Profile Styles */
+    .profile-container {
+      margin-top: 40px;
+      padding: 20px;
+    }
+    
+    .profile-section-title {
+      text-align: center;
+      margin-bottom: 30px;
+      color: #0d6efd;
+    }
+    
+    .profile-card {
+      background-color: #e7f3ff;
+      border-radius: 10px;
+      width: 100%;
+      padding: 20px;
+      margin-bottom: 20px;
+      text-align: center;
+      box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+    }
+
+    .profile-image {
+      width: 80px;
+      height: 80px;
+      border-radius: 50%;
+      margin: 0 auto 15px;
+      overflow: hidden;
+      background-color: #cce0ff;
+    }
+
+    .profile-image img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      border-radius: 50%;
+    }
+
+    .profile-name {
+      font-size: 18px;
+      font-weight: bold;
+      color: #003366;
+    }
+
+    .profile-skills {
+      margin: 10px 0;
+      color: #333;
+      font-size: 14px;
+    }
+
+    .view-profile-btn {
+      background-color: #007bff;
+      color: white;
+      padding: 8px 15px;
+      border: none;
+      border-radius: 5px;
+      cursor: pointer;
+      text-decoration: none;
+      display: inline-block;
+      font-size: 14px;
+    }
+
+    .view-profile-btn:hover {
+      background-color: #0056b3;
+      color: white;
+    }
+  </style>
+</head>
+<body>
+
+<div class="container">
+  <div class="row row-cols-1 row-cols-md-3 g-4">
+    
+    <div class="col">
+      <div class="card h-100">
+        <img src="https://swimstars.co/wp-content/uploads/2023/04/WhatsApp-Image-2023-04-03-at-11.34.19.jpg" class="card-img-top" alt="">
+        <div class="card-body">
+          <h5 class="card-title">Swimming</h5>
+          <p class="card-text">Learn the basics of C language, data types, loops, and more.</p>
+          <a href="#" class="btn btn-primary" onclick="cardClicked('swimming')">Next</a>
+        </div>
+      </div>
+    </div>
+
+    <div class="col">
+      <div class="card h-100">
+        <img src="data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2wCEAAkGBxAPDw8NDw8PDw8NDQ8NDQ0NDw8PDQ0NFREWFhURFhYYHSggGBonGxUVITEhJSkuLi4vFx8zODMsNyguOisBCgoKDg0OFxAQGi0dHh0tLS0tLSstLSstLS0tLSstLS0rLS0wKy0vLS8tLS0rLS0uKystLSs3KysrLSstLSsrK//AABEIALcBFAMBIgACEQEDEQH/xAAcAAABBQEBAQAAAAAAAAAAAAADAAECBAcIBgX/xABAEAACAgIAAwQHBAgFAwUAAAABAgADBBEFEiEGEzFBByJRYXGBkTJTodEUQlKCkpOxwQgjYnKiFTPwJERjg6P/xAAaAQADAQEBAQAAAAAAAAAAAAAAAgMBBQQG/8QAKhEAAgIBAwMEAgIDAQAAAAAAAAECEQMEEiExQVEFIlKhE2EV0TJCsRT/2gAMAwEAAhEDEQA/AIASQEkBJBZw2zvjASQEcLJhYjZowEmBJBZMLEcgIgSYEkFhFWK5AQCyYWTCwirEcgBhZILCqkIEi7jAASSCQ4SSCTNwAOSLu5ZCSXJM3GFXu4/JLPdxckNwFXki5Ja5IxSFgVSkiUlo1yJSbZpVKSBSWikgUm7gKxWQKyyySDLGTArFZArLBWQZYyYFcrBsssMsGRHTAAVkCsOVkCI6YACJEiGIkCI6YAuWKT1FGswMBJqscLJgSDkMILJASSrJqIjYDBZMLHVYRViNgMqwirHVYRViNgMqwirJKsIqxWzCKpJhIRVkwsWzLBhJMJCqkmEmWZYEJH5IcJJBIWZZX5IuSWOSDutRAS7qoUbYswVVHvJ6D5wsLBckYpD1lWHMpDKfBlIKn5iSKQsLKhSRZZbNcgUhZtlQpBlJbKSDJNs0qFYMpLbJBssZM0qMsEVltlgmWMmBWZYNllllg2WOmBWZZArLBWDIjpgAIgyIciQIjpgBIihNRo1gHAhAIgsIFkHI0YCEURBYRViNgMBCKsdVhFWI2AlWFVY6LCqsVswZVhVWOqQqrFswZVhFSTVIRVi2K2QCSYSEVZMJAVyBBJLkhgkkEgJuPGekPtUOGY4KKWvv2tPT1E9rMf6D3Tn7Nzrb2Z7rHsZm5mLsTtvbqaJ6dhYM7HB33RxA1fs5+8YPr6L9Zmm59F6fhjDEpLqzw55uUq7I+92U7WZPDbA1bF6uveYrsRU+weuvI70dj2Tozh+Sl9NWRWdpdUlqH/Syg/XrOVCZ0H6Hc3vuFVJykfotttBbQ5XPMX6fJ1kPU8K2rIlz0Y+mm09vY9cUkCktmuQKTiHtUioyQbJLjLBMsLGTKjJBMsuMkEyTbGspskEyy2ywTLGTGKjLBMstssCyx1ICqywbLLTLBMsdSNKxWQYSwVkGWOpAV9RQhWKNZhYUSYWOqyarIORolEIqx1WEVYjkAyrCqsdVhVWI5GCVYVFjqsKqxWzBlWGVYkWGVYtitjKsIqySrCqk0k5EVSTCQirCBIyRNyBBJMJDBJIJKKBNzMM/xAY7jIwrDzd22NYijZ5BYtm217CQyfQeyZNOp/SH2WHE8GzHGhbX/nY7keFqg6G/EAjYPx905Znf0E08W34nmydbFN99BGAycOuuZSFyMtjUT+uiIqlh7ubnH7pmKdmuEnNzMbCVuU5N6VF9b5FJ9Zteehs/KdaYGClFVWPUOWuipKax7EVQB/SJ6jP2KHkMfWyDJBOkvNXBNXOFKB6ozKDLBskuOkCySTKqRUZYJlltlgmWFlUyo6wLLLjrAusLHRTZYF1lx1gWWOpDFRlgmEtOsEyx1I0rMsGRLDCDZY6kAAiKE1FNsCwBCKsSiEUTzuRo6rCKsSiFVYjkYJVhlWMqwqiLuMHRYVViVYVRMsRsdVhVWMqwyrBMlJjqsKqxKsMqysUSkxlSFVY6rDKs9WPG2QlIgqQgSfJ7VdpcbheOcrKYhd8tdaDmtus1vkQfLxPQTIs3085JJ7jAoRdnl76yyxuXy3y8vWdLFpG1ZJzNi7R8Yq4fiXZt50lCFuXYDWP+rWu/MnQ+c48M+/2t7YZnFbRZlWequu7x6uZcao68VQk9T5k9Z8CdDDhWNcCXZ9fshxgYGfi5pXnXHuDug+01ZBVte/ROvfqdb8Py6siqvIpdbKrlD12Idqyn+/unGIn3uzHbDP4YXOHea1s13lbKtlTEeB5WGgfeNGGXCsgXR1uUgnSc+cO9NvFEdTcuNkVg+vX3fdOw9zKfVPyPwm39ke02PxXFXLxyQNlLan13lNoAJRte4gg+YM8GbSUh1IuWJK7LPoWpKrrOPlx7WeiEioywLrLbLBOs87LxkVGWBdZaZYJ1i2WTKjrAsstusC6zVIdFRhBMstOsEyx1IYqsINllhlg2EdSNK5WKEKxRtwFhRCqJFBCqJ5mwHUQqrGVYVREbMJKsKokVEKoi7hWySiFRZFRDKIJkmySLDIsiohlErEjJkkWGRZFRDoJ7MULZCUh0WFVYlEIonZ0+FHnkznb/ABC8SNnEqcUH1cTFU69ltrFm/wCK1zLDPeem6lk47mMw6WrjWIfav6NWn9UaeCM6KVcC9h4o0UajLHijRQoLHmvf4dOJFMzLwyfVyMYXqN9Oepwvh7SLD/DMhE0n0BVFuMhh4V4eQ7fDaL/VhFa7G9jo25ZVZZdslZ1nC1uP3cFYMqusA6y2wgHWcmao9MWVXWBZZaYQLiRbLxZWYQLLLLCCYRdxVMqssC6y0wgmEZSKFVlgmWWmWCZY6kaVisUKVjRtxodRCqsZRCKJFswkqwiiMohFEm2KySiFUSKiEURGybZNRDKJBBCqI0WSkwiCGUQawyCerGRkwlYh1EGghlnW00DzSZNRCCRWSnbxRpEWczenfOS7jNip/wC2x6Mew+Rs9aw/QWAfKZyZ9XtLmfpGbmZG+YX5mRaD7Va1iPw1I0cHd8LIzxvkxsnHx2Guh71LW5t+WjWg/wDsEqa+h8yKNHmiiiiiEAD24liJVaykJeHaptjThXKt9CCJ7T0McaGHxijn0Ey1fCZj+qbCpT/9EQfOfU9JHZ043Buz9hTkKUWVXL12LLtXgH377zp+Uzei1q3WxDp62V0PsdTsH6iYxkjtRoFhIcNzVyaKcms7TIpruQ/6XUMP6wrTm6qNjRZWcQLCWXEAwnBzRpnoiys4gWEssIFhPFJnoiys4gmEsOIFhJbiyAMIJhDsINhHTKJldlgmEssIJhKJjgCsUmRFGs0KohFESiEUSbYrY6iTURKJNRJtiNklEIojKIRRJtk2ySwyQaiGURoPklJhEhqxK1VyMxrDoXX7VYZS6/FfETHu0F+bVxri3FMOzmPCDhvfiMzBcjDfHAtOgeoXlBPTz34jr1tHp3kbV1SPPOVG4rCrPFdkfSRw7iPd1LZ3GVYNfot/qsX/AGUf7L+4A79wn3+O9pcLh6c+Xk1U9NhGbdr+5UG2b5CdfDjlF00Qkz7Qmdek/wBJmPw+u7Cx277Petk0nWvELDXNY37QHUKOvhvQM8B269MuRlBsfhwfEoIKvkNoZdo/066VD4et7xMsHM7a6szt4dWd2J+pJM6kVSEoiBNiPZpsXsbku45bcq2jPZT4rV31SoD+4Ob96fJ7HehzOzNW5m8Gg6PK682VYvuT9Tz6t1H7Jnu/TzxVMXhNXD0+1mOlajfVcejldj7+orH7xjA2c6RRbigAobCx2tsrpX7V1iVL/uZgo/rAyzw3MNF9OQoBai6u5VPQEo4YD8IAdcdr+zNfEeH24DkAsi9zbrfdXp9h9ezfiPMEiclZuM9NllNg5bKbHqsX9mxGKsPqDOxuC8TqzManLpbmqyK1sQ+YB8VPsIOwR7QZ47t16LMPiZfIrJxcxzzNdWN13N/8le9H/cNH27gwToyr0celK7horwsle+wQxCkf9/GBOzyftLsk8p9vQ+U6B4ZxKnLpTJxrUupsG0sQ7B9oPsI8weonLHajsRxDhrEZOO3djwyaQbMZh7ecD1fg2j7oPsl2vzOFWGzEs9Rzu3Hs9ai74r5H/UNH3yGXFvXAx1g0C4mb8F9NeBaoGXVdiPr1iF7+kn3FfW+qzxva/wBMOTkrZRhVjFpbmXvixbLZPcR0r37tkb6ETjZNDlySpKv2UUqNh4dx/Eyrb6Me9LbcVuW9F3tD4bHTTDfTY2NjUusJmvZHhuPw3jIw8dg1a8AR8y/Y5DebufvWYnQBUrryAInteEdosbNe1cZntWno14qsGM7b0VSwjTke6cvV6fY7hbjSdl8c76l9xAsJYYQTCc6z0pgGEGwh2EGwjJlEwDCCYSwwg2EqmOmVyI8IVjRrGCKIQQawgk2KwiwiwYhFiMmwghFglhRJsRhFhVgVhVMyL5JyPI9sewFeeyZGNYuDl1u1hyqatW3OQAOZ1ZT7evj1mU9peB8b4fdYLne9+J1HEe6hv0l8ypQu0II7zYAXqQD750UkMs+g0WunFKL9y/f9nlnE5A4nw3Jw3WvIpsx7GUWqlqlLOXZAbXiOoP0lN7CxLMSzHxZiST8SZ6b0n2XNxjP7/wC2Mgqo3sCgAd1r3cnKfnPLT6WDuKfkiz23ZLG7PMFPEcjiKWAAsq0quOT7Aa+dz+E1/sdxPsrjabBtwqbBsC3J7yvI6+OnyAG+QOpzWJIGOLR2dj8ZxbP+3lY9nTfqX1t09vQznz0/ccqyuIUVUXJcmNi8rtUyugudyWXY89BNzMmPw+gkDAyhRoopoDxRo8AOg/8ADhls2FmUkkrVlq6bOwOesbA9n2N/OajxLi+NiqXyciihR4tdalY/5Gcb4PE8jHDrRkX0C0AWrRbZULQN6DBSObWz4+2AawsSzElj4serH5zAo6d4t6XeDUhguQ+Sw6d3jU2NzfBmCof4pjXbftth55bueD4dBYn/ANS3OMljr7R7koN/7uYTw24pgyQ09ZxjsRbTg1cVouTLwrlBZ61ZLqCdgixOoGmBUkE6M8nOjvQpw+yng6G3esm+3IqRh9ihgqgfAlS3708uszvBBTXnp5GirZlXZnsflWOLLsLIzsdkXQws3GFNvKRpHtDEaAA9UEEa8puvZ9m/R1RsL/p4qPd143eUWKKwBplNRI11I9vQz6NGHVVz91VXV3jc9ndIqc76A5m0Op0AN+6O0+W1+vefhr/v919HoxwrkG0G0I0GZy0elAzBtCGDaOiiBtBkQjQZlEURDUURijjHxB2swvvj/A/5Qi9q8L77/g/5TIe8b2SQt907r9LxeX9C74mwr2qwvvv+L/lCL2pwvvx/C/5THlu9w/HcILPcR7CT4/jEfpOPy/o32s2Je1GH9+P4W/KETtPh/fr9G/KY6Lx4eY8eo/OTS3Z6fHxEm/Scfl/QbIM2Ve0uH9+v0b8oVe0WJ9+v4zGku1sHqdeWukLXefZ13r/zrJv0iHl/Qfig/JsydosX79Pxh07QYv36fjMaF+voflJLkkjps9fasaOg2dJMV6XG+7PVekbsng8VJyqclKc1auRST/k5AH2Vs6bB8gw+YOhMI4lw67GsNV9ZrceR6qw9qkdGHvE1NMg+YYHy6pr8IDieFVlJ3V2yR1Rl13lZPmD/AGnS02fJi9s3a+0RyaCLVwfJlUW59vinZfIp2yKb6h4PUpLD/cniPxE+EenQ9COhHmDOtGcZq4uzmzjKDqSoeKNuLcYmNFHi1NAaPFqPABRRtxTAJbiUbIA6knQA6kmWsDhV+QQKqmYE65yOWsfvHpPZcC7OjGItfle4a0T9is/6B4k++Ry5o41+/B6MOnnlfHC8nquwPo0xKwmVxS2q2wqGXB5h3dRPX/NO/Xbw9XwHXe5rH/U8cAAW1AAAABlAAHgAPKYxZfZ4+W/nAmyzx9vznDz4sud3OZ0VooLuzaW4nR99V/GsEeJ0ffVfxrMWLP13KrZDeGj8dzyfxKl/sP8Aggu5t54lR99V/MWQPE6Pvqv5i/nMPax/YdeHjuCa5t60fjGXo0fkGyKNxPE6Pv6v5i/nBniVH39X8xfzmHNa3/hEG958Ovx2CJRejx+X0Z7Ubk3EaPvqv5i/nIHPp++q/mL+cwwu/vP9pHvG8wfj5Rl6Qvl9Bvijcv0+n76r+Yn5xTCy59v1jxv4lfL6D8qLLWHr6vu8Gj1q56gA/IgfWRFLA+NZBPQc/h8iY74LkcwrTl8Trevjvc6loXkdg+9AoCeh+m9QqpZrp3XxLEeHylR8mpOh5PVGunT5yJ47QB0cnzA7v9b5jwm7ZPojN8V1f2XGWz9mvQ8dsx5vnEyt4kVjl1sc5Da+BHWfPt7VL+qhJ0f1K1H16n8JUt7V3kFQtfKRrTIrHX0mrFkfYWWoxLvZ6Na28uXr1GzvQkjQ46aT1h1XbdPf0nkH7RZR3qxV2NaWurQHsHSU7uIXP9q1zvy5iF+g6Rlp5d6JvWw7JnurOILWQj20oR4K56ge/wA5QyO0dKty9XIbrZXvkHw2dmeL3H3HWmj3JS1030VHq37WICStbv18ytfT5bkbe2b73Xj1qPPvGewn4Ea1PKxRv/Pj8E3q8r7npbO2uSRpVoTW+orJY/MmfFzOKX3b7y1m34jeh9BKkaPHFCPRUSlmyS4bYooo4EoTEBFFGmAPuNFFNAU+hw3jFuPru+6IB3qymt+vxI3+MoRoripKmapOLtcHrae2bEjvqVbqNshYAD28vn9Z9vhvHaLAdW0qd+Fg7pz8Cx6zOIgZCelxtccHqhrckevJq7NzKWV1AJ2rB0KHyOuvjK9utdCznpvlboB9ZmtGQ9Z2jsh8fVJE9Bw3tUyqEvQWAbAsAHP8x4GQlpZR/wAeT1Y9bCXEuD0ZCqCSXXy0o2fh4wd1irpQH0eugABKa8Wot8DSN68mVww89a2YSvMUDqSdaA9Rio+G/OJta6o9G+L6MKWOt7YbG/HQGoEZGzrY11O99SYK6/ZB5UbXX162O/drlgSA52w5Rv8AVpTl+HlHSFcvBZrsXfVd9fp7DJlep5RoEDw1/aUiRsBQCB5is7Hv6QiEnxcD4hl6fDU2hdwRkIIJPl0VgT/QQIs6t0AHXoNgCIgg/bX3dGbQ92zJOmx0ZR0/YJ2ff18ZpjZEWj9rXsGvL6RSup10LqevkpEeNQm5nybePZB+y/J/s6/i2zKdmda3jY/w5iB9BFFPUoxXRHNeSb6tleKKKMINFFFABRRRQAeNFFAB40UUAFFFFABR9xRQARjRRQAUUUUAFHiigAo0UUAFHiigA8tUcRvrKlLbByfYHMSq9NdAekUUxpPqapNdC2naHIB2WDHe/WBP95bHahiNNTX8a9KfxBiiiPFB9iq1GRdyzX2hqPj3lfuYgr8Nqu59LGuDAMqh11vas4/rqKKQy44xVo9enzym6YG+8bKa5Aw3oAH5Qff6Uf5fMB00xXx+UUUVIq5PkX6en3I+TEf3jxRRtiJflkf/2Q==" class="card-img-top" alt="">
+        <div class="card-body">
+          <h5 class="card-title">Yoga</h5>
+          <p class="card-text">Explore Java fundamentals, OOP concepts, and syntax.</p>
+          <a href="#" class="btn btn-primary" onclick="cardClicked('Java Basics')">Next</a>
+        </div>
+      </div>
+    </div>
+
+    <div class="col">
+      <div class="card h-100">
+        <img src="https://img.olympics.com/images/image/private/t_s_pog_staticContent_hero_xl_2x/f_auto/primary/j1sfphb9tbebb5zc7vap" class="card-img-top" alt="Python Programming">
+        <div class="card-body">
+          <h5 class="card-title">Karate</h5>
+          <p class="card-text">Get started with Python scripting, logic building, and more.</p>
+          <a href="#" class="btn btn-primary" onclick="cardClicked('Python Programming')">Next</a>
+        </div>
+      </div>
+    </div>
+
+    <div class="col">
+      <div class="card h-100">
+        <img src="https://boxlifemagazine.com/wp-content/uploads/2023/07/body-weight-exercises.png" class="card-img-top" alt="C++ Programming">
+        <div class="card-body">
+          <h5 class="card-title">Fit ness</h5>
+          <p class="card-text">Understand OOP in C++, STL, and performance coding.</p>
+          <a href="#" class="btn btn-primary" onclick="cardClicked('C++ Programming')">Next</a>
+        </div>
+      </div>
+    </div>
+
+    <div class="col">
+      <div class="card h-100">
+        <img src="https://www.beargryllscamp.ae/hubfs/BearGrylls_2025/Images/Updated/Rock%20Climbing/Bear%20Grylls%20Camp%20(1)%20(1).jpg" class="card-img-top" alt="PHP Language">
+        <div class="card-body">
+          <h5 class="card-title">Climbing</h5>
+          <p class="card-text">Learn PHP for web development and backend scripting.</p>
+          <a href="#" class="btn btn-primary" onclick="cardClicked('PHP Language')">Next</a>
+        </div>
+      </div>
+    </div>
+
+    <div class="col">
+      <div class="card h-100">
+        <img src="https://5.imimg.com/data5/EE/EE/GLADMIN-/zumba-fitness-classes.jpg" class="card-img-top" alt="HTML & CSS">
+        <div class="card-body">
+          <h5 class="card-title">Zumba</h5>
+          <p class="card-text">Start designing webpages with HTML and CSS fundamentals.</p>
+          <a href="#" class="btn btn-primary" onclick="cardClicked('HTML & CSS')">Next</a>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<!-- Skill Swap Profiles Section (Initially Hidden) -->
+<div id="skillSwapProfiles" class="container profile-container hidden">
+  <h2 class="profile-section-title">Available Skill Swappers for Fitness</h2>
+  <div class="row">
+    <div class="col-md-3 col-sm-6">
+      <div class="profile-card">
+        <div class="profile-image">
+          <img src="https://www.bing.com/th/id/OIP.k7R7kRYQeur0De7AFE8KSQHaE8?w=244&h=211&c=8&rs=1&qlt=90&o=6&cb=thwsc4&dpr=1.3&pid=3.1&rm=2" alt="Profile">
+        </div>
+        <div class="profile-name">Mr. Ajay Chopra</div>
+        <div class="profile-skills">Skills: Fitness</div>
+        <a href="#" class="view-profile-btn">View Profile</a>
+      </div>
+    </div>
+    <div class="col-md-3 col-sm-6">
+      <div class="profile-card">
+        <div class="profile-image">
+          <img src="https://www.bing.com/th/id/OIP.DPWu-NSvt4dG16h1NnwdbQAAAA?w=232&h=211&c=8&rs=1&qlt=90&o=6&cb=thwsc4&dpr=1.3&pid=3.1&rm=2" alt="Profile">
+        </div>
+        <div class="profile-name">Mr. Praveen</div>
+        <div class="profile-skills">Skills: Fitness</div>
+        <a href="#" class="view-profile-btn">View Profile</a>
+      </div>
+    </div>
+    <div class="col-md-3 col-sm-6">
+      <div class="profile-card">
+        <div class="profile-image">
+          <img src="https://tse2.mm.bing.net/th/id/OIP.JQSINvrf9Bi7og1xY_61RgHaE8?r=0&cb=thfvnext&pid=ImgDet&w=184&h=122&c=7&dpr=1.3&o=7&rm=3" alt="Profile">
+        </div>
+        <div class="profile-name">Mr. Santhosh Kumar</div>
+        <div class="profile-skills">Skills: Fitness</div>
+        <a href="#" class="view-profile-btn">View Profile</a>
+      </div>
+    </div>
+    <div class="col-md-3 col-sm-6">
+      <div class="profile-card">
+        <div class="profile-image">
+          <img src="https://thfvnext.bing.com/th/id/OIP._qiDmV1_Jal6FTdAHDERZAHaE8?w=256&h=180&c=7&r=0&o=7&cb=thfvnext&dpr=1.3&pid=1.7&rm=3" alt="Profile">
+        </div>
+        <div class="profile-name">Mrs. Uma Maheswari</div>
+        <div class="profile-skills">Skills: Fitness</div>
+        <a href="#" class="view-profile-btn">View Profile</a>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- User Type Selection Modal -->
+<div class="modal fade" id="userTypeModal" tabindex="-1" aria-labelledby="userTypeModalLabel" aria-hidden="true">
+  <div class="modal-dialog">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h5 class="modal-title" id="userTypeModalLabel">Select Your Role</h5>
+        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+      </div>
+      <div class="modal-body">
+        <p>Please select whether you want to learn or share your skills:</p>
+        <div class="d-grid gap-2">
+          <button type="button" class="btn btn-primary user-type-btn" onclick="selectUserType('learner')">
+            <i class="bi bi-book"></i> I'm a Learner
+          </button>
+          <button type="button" class="btn btn-success user-type-btn" onclick="selectUserType('skillswapper')">
+            <i class="bi bi-people"></i> I'm a Skill Swapper
+          </button>
+        </div>
+        
+        <!-- Learner Form (Initially Hidden) -->
+        <div id="learnerForm" class="form-container hidden">
+          <h4>Learner Registration</h4>
+          <form id="learnerRegistrationForm">
+            <input type="hidden" name="selectedCourse" id="selectedCourse">
+            <div class="mb-3">
+              <label for="learnerName" class="form-label">Full Name</label>
+              <input type="text" class="form-control" id="learnerName" required>
+            </div>
+            <div class="mb-3">
+              <label for="learnerEmail" class="form-label">Email address</label>
+              <input type="email" class="form-control" id="learnerEmail" required>
+            </div>
+            <div class="mb-3">
+              <label for="learnerPhone" class="form-label">Phone Number</label>
+              <input type="tel" class="form-control" id="learnerPhone">
+            </div>
+            <div class="mb-3">
+              <label for="learningGoals" class="form-label">Learning Goals</label>
+              <textarea class="form-control" id="learningGoals" rows="3"></textarea>
+            </div>
+            <button type="submit" class="btn btn-primary">Register as Learner</button>
+          </form>
+        </div>
+        
+        <!-- Skill Swapper Form (Initially Hidden) -->
+        <div id="skillSwapperForm" class="form-container hidden">
+          <h4>Skill Swapper Registration</h4>
+          <form id="skillSwapperRegistrationForm">
+            <input type="hidden" name="selectedTeachingDomain" id="selectedTeachingDomain">
+            <div class="mb-3">
+              <label for="swapperName" class="form-label">Full Name</label>
+              <input type="text" class="form-control" id="swapperName" required>
+            </div>
+            <div class="mb-3">
+              <label for="swapperEmail" class="form-label">Email address</label>
+              <input type="email" class="form-control" id="swapperEmail" required>
+            </div>
+            <div class="mb-3">
+              <label for="swapperPhone" class="form-label">Phone Number</label>
+              <input type="tel" class="form-control" id="swapperPhone">
+            </div>
+            <div class="mb-3">
+              <label for="experience" class="form-label">Years of Experience</label>
+              <input type="number" class="form-control" id="experience" min="0" required>
+            </div>
+            <div class="mb-3">
+              <label for="hourlyRate" class="form-label">Hourly Rate ($)</label>
+              <input type="number" class="form-control" id="hourlyRate" min="0" step="0.01">
+            </div>
+            <div class="mb-3">
+              <label for="bio" class="form-label">Bio/Description</label>
+              <textarea class="form-control" id="bio" rows="3" required></textarea>
+            </div>
+            <button type="submit" class="btn btn-success">Register as Skill Swapper</button>
+          </form>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Bootstrap JS Bundle -->
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+
+<!-- JavaScript for enhanced functionality -->
+<script>
+  let selectedCourse = '';
+  let userTypeModal = null;
+  
+  // Initialize modal when document is loaded
+  document.addEventListener('DOMContentLoaded', function() {
+    userTypeModal = new bootstrap.Modal(document.getElementById('userTypeModal'));
+  });
+  
+  function cardClicked(title) {
+    selectedCourse = title;
+    alert(title + ' is selected');
+    
+    // Show user type selection modal after alert is closed
+    setTimeout(() => {
+      userTypeModal.show();
+      
+      // Reset forms to hidden state
+      document.getElementById('learnerForm').classList.add('hidden');
+      document.getElementById('skillSwapperForm').classList.add('hidden');
+    }, 100);
+  }
+  
+  function selectUserType(type) {
+    if (type === 'learner') {
+      document.getElementById('learnerForm').classList.remove('hidden');
+      document.getElementById('skillSwapperForm').classList.add('hidden');
+      document.getElementById('selectedCourse').value = selectedCourse;
+    } else if (type === 'skillswapper') {
+      document.getElementById('skillSwapperForm').classList.remove('hidden');
+      document.getElementById('learnerForm').classList.add('hidden');
+      document.getElementById('selectedTeachingDomain').value = selectedCourse;
+    }
+  }
+  
+  // Handle form submissions
+  document.getElementById('learnerRegistrationForm').addEventListener('submit', function(e) {
+    e.preventDefault();
+    const name = document.getElementById('learnerName').value;
+    const email = document.getElementById('learnerEmail').value;
+    
+    alert(`Thank you ${name}! You have successfully registered as a learner for ${selectedCourse}. We've sent confirmation to ${email}`);
+    userTypeModal.hide();
+    this.reset();
+    
+    // Show skill swap profiles if C Programming was selected
+    if (selectedCourse === 'C Programming') {
+      document.getElementById('skillSwapProfiles').classList.remove('hidden');
+      
+      // Scroll to the profiles section
+      document.getElementById('skillSwapProfiles').scrollIntoView({ behavior: 'smooth' });
+    }
+  });
+  
+  document.getElementById('skillSwapperRegistrationForm').addEventListener('submit', function(e) {
+    e.preventDefault();
+    const name = document.getElementById('swapperName').value;
+    const email = document.getElementById('swapperEmail').value;
+    const experience = document.getElementById('experience').value;
+    
+    alert(`Thank you ${name}! You have successfully registered as a skill swapper for ${selectedCourse} with ${experience} years of experience. We've sent confirmation to ${email}`);
+    userTypeModal.hide();
+    this.reset();
+  });
+</script>
+
+</body>
+</html>

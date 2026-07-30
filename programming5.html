@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Six Bootstrap Cards</title>
+
+  <!-- Bootstrap CSS CDN -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet" />
+
+  <style>
+    body {
+      padding: 40px;
+      background-color: #f8f9fa;
+    }
+
+    .card-img-top {
+      height: 200px;
+      object-fit: cover;
+    }
+
+    .card {
+      font-size: 1rem;
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+      min-height: 100%;
+    }
+
+    .card:hover {
+      transform: scale(1.05) translateY(-8px);
+      box-shadow: 0 12px 25px rgba(0, 0, 0, 0.2);
+    }
+
+    .card-body {
+      padding: 1rem;
+    }
+
+    .card-title {
+      font-size: 1.25rem;
+      margin-bottom: 0.75rem;
+    }
+
+    .card-text {
+      font-size: 1rem;
+      margin-bottom: 1rem;
+    }
+
+    .btn {
+      padding: 0.5rem 1rem;
+      font-size: 1rem;
+    }
+  </style>
+</head>
+<body>
+
+<div class="container">
+  <div class="row row-cols-1 row-cols-md-3 g-4">
+    
+    <div class="col">
+      <div class="card h-100">
+        <img src="https://media.istockphoto.com/id/481542698/photo/nidhi-ravishankar-bharatanatyam.jpg?s=612x612&w=0&k=20&c=KZGmZYMlUK0etaTG9WzgFVZpvPzubT15kNBV430yPHU=" class="card-img-top" alt="Bharatanatyam">
+        <div class="card-body">
+          <h5 class="card-title">Bharatanatyam</h5>
+          <p class="card-text">Bharatanatyam is a classical Indian dance form known for its grace, intricate footwork, and expressive gestures. Originating in Tamil Nadu, it blends music, emotion, and storytelling through movement.</p>
+          <a href="#" class="btn btn-primary" onclick="cardClicked('Bharatanatyam')">Next</a>
+        </div>
+      </div>
+    </div>
+
+    <div class="col">
+      <div class="card h-100">
+        <img src="https://getethnic.com/wp-content/uploads/2021/12/Indian-Dance-Costumes-20-1.jpg" class="card-img-top" alt="Western Dance">
+        <div class="card-body">
+          <h5 class="card-title">Western Dance</h5>
+          <p class="card-text">Western dance includes a variety of styles like hip-hop, jazz, and ballet, emphasizing rhythm, technique, and expression. It often reflects contemporary trends and cultural influences from the West.</p>
+          <a href="#" class="btn btn-primary" onclick="cardClicked('Western Dance')">Next</a>
+        </div>
+      </div>
+    </div>
+
+    <div class="col">
+      <div class="card h-100">
+        <img src="https://www.shutterstock.com/image-photo/beautiful-indian-girl-dancer-classical-260nw-507629902.jpg" class="card-img-top" alt="kuchipudi">
+        <div class="card-body">
+          <h5 class="card-title">kuchipudi</h5>
+          <p class="card-text">Kuchipudi is a classical dance form from Andhra Pradesh, known for its graceful movements and dramatic storytelling. It combines fast rhythms with fluid expressions to depict mythological themes.</p>
+          <a href="#" class="btn btn-primary" onclick="cardClicked('kuchipudi')">Next</a>
+        </div>
+      </div>
+    </div>
+
+    <div class="col">
+      <div class="card h-100">
+        <img src="https://lh4.googleusercontent.com/proxy/1hUpJTs58WmY_yj5hTMUWkoXyPdX7UdJjsDkSn8wyPzQlLiftdk92vhXUCVWCyYrjfUbRn_mm5-1PTxFhwJ475Fy_NvLshxT6qjtfpPDsUAnzauVdn8DKTeu0VVDxDkh" class="card-img-top" alt="Salsa">
+        <div class="card-body">
+          <h5 class="card-title">Salsa</h5>
+          <p class="card-text">Salsa is a lively Latin dance style known for its energetic footwork and vibrant partner movements. It blends Afro-Cuban rhythms with influences from jazz and other Latin dances.</p>
+          <a href="#" class="btn btn-primary" onclick="cardClicked('Salsa')">Next</a>
+        </div>
+      </div>
+    </div>
+
+    <div class="col">
+      <div class="card h-100">
+        <img src="https://article-cdn.prod.gabit.com/cover/production/29-01-2024/c27aeeb0-3f8e-45dd-8a7c-0b93ed1c8bf3/80798a56-9b1f-4ad7-b385-863eb5c310ae.jpg" class="card-img-top" alt="Zumba">
+        <div class="card-body">
+          <h5 class="card-title">Zumba</h5>
+          <p class="card-text">Zumba is a high-energy fitness program that combines Latin and international dance moves with aerobic exercise. It’s fun, fast-paced, and designed to boost cardiovascular health and coordination.</p>
+          <a href="#" class="btn btn-primary" onclick="cardClicked('Zumba dance')">Next</a>
+        </div>
+      </div>
+    </div>
+
+    <div class="col">
+      <div class="card h-100">
+        <img src="https://c8.alamy.com/comp/A80H0A/kerala-kathakali-dancer-performing-A80H0A.jpg" class="card-img-top" alt=Kathak>
+        <div class="card-body">
+          <h5 class="card-title">Kathak</h5>
+          <p class="card-text">Kathak is a classical dance form from North India, known for its intricate footwork, graceful spins, and expressive storytelling. It often features rhythmic patterns set to classical music and tales from epics.</p>
+          <a href="#" class="btn btn-primary" onclick="cardClicked('kathak')">Next</a>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<!-- Bootstrap JS Bundle -->
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+
+<!-- JavaScript Function to Show Card Title -->
+<script>
+  function cardClicked(title) {
+    alert(title + ' is selected');
+  }
+</script>
+</body>
+</html>

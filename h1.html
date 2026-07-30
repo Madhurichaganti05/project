@@ -1,0 +1,281 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Popular Skills - Skill Hive</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: "Poppins", Arial, sans-serif;
+      line-height: 1.7;
+      background: linear-gradient(to bottom, #dce657, #dc68b5);
+      color: #b7ed60;
+      padding: 20px;
+    }
+
+    .container {
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+
+    .back-button {
+      display: inline-flex;
+      align-items: center;
+      margin-bottom: 30px;
+      color: #8b5e34;
+      font-weight: 500;
+      transition: all 0.3s;
+    }
+
+    .back-button:hover {
+      color: #3b2f2f;
+      transform: translateX(-5px);
+    }
+
+    .back-button i {
+      margin-right: 8px;
+    }
+
+    .section-title {
+      text-align: center;
+      margin-bottom: 50px;
+      font-size: 2.2em;
+      color: #3b2f2f;
+      position: relative;
+    }
+
+    .section-title::after {
+      content: "";
+      width: 60px;
+      height: 4px;
+      background: linear-gradient(to right, #a47148, #8b5e34);
+      display: block;
+      margin: 12px auto 0;
+      border-radius: 2px;
+    }
+
+    .categories {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 25px;
+      margin-bottom: 50px;
+    }
+
+    .category-card {
+      background: linear-gradient(to bottom, #fff8f0, #f9f1e5);
+      border-radius: 12px;
+      padding: 30px 25px;
+      box-shadow: 0 5px 15px rgba(139, 94, 52, 0.08);
+      text-align: center;
+      transition: all 0.3s ease;
+      border: 1px solid #e3d5ca;
+      display: block;
+      color: inherit;
+    }
+
+    .category-card:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 8px 20px rgba(139, 94, 52, 0.15);
+      text-decoration: none;
+      color: inherit;
+    }
+
+    .category-card h3 {
+      margin-bottom: 15px;
+      color: #7a5c3c;
+      font-size: 1.4em;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+    }
+
+    .category-card i {
+      font-size: 1.8em;
+      color: #a47148;
+    }
+
+    .category-card p {
+      color: #5c3d2e;
+      margin-bottom: 15px;
+      font-size: 0.95em;
+    }
+
+    .stats {
+      display: flex;
+      justify-content: center;
+      gap: 15px;
+      margin-top: 15px;
+      font-size: 0.9em;
+      color: #8b5e34;
+    }
+
+    .stat {
+      display: flex;
+      align-items: center;
+      gap: 5px;
+    }
+
+    .featured-category {
+      background: linear-gradient(to bottom, #f4ebe1, #e8d9c8);
+      border: 2px solid #d6c6b5;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .featured-category::after {
+      content: "Popular";
+      position: absolute;
+      top: 15px;
+      right: -30px;
+      background: #8b5e34;
+      color: white;
+      padding: 5px 30px;
+      font-size: 0.8em;
+      transform: rotate(45deg);
+      box-shadow: 0 2px 10px rgba(139, 94, 52, 0.3);
+    }
+
+    .category-header {
+      text-align: center;
+      margin-bottom: 40px;
+    }
+
+    .category-header p {
+      max-width: 600px;
+      margin: 0 auto;
+      color: #5c3d2e;
+    }
+
+    @media (max-width: 768px) {
+      .categories {
+        grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      }
+      
+      .section-title {
+        font-size: 1.8em;
+      }
+    }
+    
+    @media (max-width: 480px) {
+      .categories {
+        grid-template-columns: 1fr;
+      }
+      
+      .category-card {
+        padding: 20px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <a href="index.html" class="back-button">
+      <i class="fas fa-arrow-left"></i> Back to Home
+    </a>
+
+    <div class="category-header">
+      <h1 class="section-title">Popular Skill Categories</h1>
+      <p>Explore our most popular skill exchange categories. Click on any category to find skilled partners and start learning.</p>
+    </div>
+
+    <div class="categories">
+      <a href="programming2.html" class="category-card featured-category">
+        <h3><i class="fas fa-code"></i> Programming</h3>
+        <p>Exchange coding skills in various programming languages and frameworks</p>
+        <div class="stats">
+          <span class="stat"><i class="fas fa-users"></i> 2,340 members</span>
+          <span class="stat"><i class="fas fa-exchange-alt"></i> 5,120 exchanges</span>
+        </div>
+      </a>
+
+      <a href="dancing.html" class="category-card">
+        <h3><i class="fas fa-music"></i> Dancing</h3>
+        <p>Learn various dance styles from salsa to hip-hop and share your moves</p>
+        <div class="stats">
+          <span class="stat"><i class="fas fa-users"></i> 1,870 members</span>
+          <span class="stat"><i class="fas fa-exchange-alt"></i> 3,450 exchanges</span>
+        </div>
+      </a>
+
+      <a href="music.html" class="category-card">
+        <h3><i class="fas fa-guitar"></i> Music</h3>
+        <p>Exchange musical instrument skills, vocal training, and music theory</p>
+        <div class="stats">
+          <span class="stat"><i class="fas fa-users"></i> 1,950 members</span>
+          <span class="stat"><i class="fas fa-exchange-alt"></i> 3,780 exchanges</span>
+        </div>
+      </a>
+
+      <a href="cooking.html" class="category-card">
+        <h3><i class="fas fa-utensils"></i> Cooking</h3>
+        <p>Share culinary techniques, recipes, and cultural cooking methods</p>
+        <div class="stats">
+          <span class="stat"><i class="fas fa-users"></i> 2,120 members</span>
+          <span class="stat"><i class="fas fa-exchange-alt"></i> 4,230 exchanges</span>
+        </div>
+      </a>
+
+      <a href="fitness.html" class="category-card">
+        <h3><i class="fas fa-running"></i> Fitness</h3>
+        <p>Trade workout routines, yoga practices, and wellness techniques</p>
+        <div class="stats">
+          <span class="stat"><i class="fas fa-users"></i> 2,450 members</span>
+          <span class="stat"><i class="fas fa-exchange-alt"></i> 4,560 exchanges</span>
+        </div>
+      </a>
+
+      <a href="art-design.html" class="category-card">
+        <h3><i class="fas fa-paint-brush"></i> Art & Design</h3>
+        <p>Exchange drawing, painting, graphic design, and other visual arts skills</p>
+        <div class="stats">
+          <span class="stat"><i class="fas fa-users"></i> 1,780 members</span>
+          <span class="stat"><i class="fas fa-exchange-alt"></i> 3,210 exchanges</span>
+        </div>
+      </a>
+
+      <a href="language.html" class="category-card">
+        <h3><i class="fas fa-language"></i> Languages</h3>
+        <p>Practice and teach foreign languages through conversation exchange</p>
+        <div class="stats">
+          <span class="stat"><i class="fas fa-users"></i> 2,650 members</span>
+          <span class="stat"><i class="fas fa-exchange-alt"></i> 5,430 exchanges</span>
+        </div>
+      </a>
+
+      <a href="photography.html" class="category-card">
+        <h3><i class="fas fa-camera"></i> Photography</h3>
+        <p>Share photography techniques, editing skills, and composition tips</p>
+        <div class="stats">
+          <span class="stat"><i class="fas fa-users"></i> 1,520 members</span>
+          <span class="stat"><i class="fas fa-exchange-alt"></i> 2,890 exchanges</span>
+        </div>
+      </a>
+    </div>
+  </div>
+
+  <script>
+    document.addEventListener('DOMContentLoaded', function() {
+      // Add animation to cards when page loads
+      const cards = document.querySelectorAll('.category-card');
+      cards.forEach((card, index) => {
+        card.style.opacity = '0';
+        card.style.transform = 'translateY(20px)';
+        
+        setTimeout(() => {
+          card.style.transition = 'opacity 0.5s ease, transform 0.5s ease';
+          card.style.opacity = '1';
+          card.style.transform = 'translateY(0)';
+        }, 100 + (index * 100));
+      });
+    });
+  </script>
+</body>
+</html>
